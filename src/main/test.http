@@ -1,62 +1,69 @@
-### Create ticket
-POST http://localhost:8080/tickets
+### Create price record 1
+POST http://localhost:8080/prices
 Content-Type: application/json
 
 {
-  "id": 10,
-  "title": "Service layer test",
-  "status": "OPEN"
+  "symbol": "NVDA",
+  "tradingDate": "2026-04-10",
+  "openPrice": 110.25,
+  "closePrice": 112.80,
+  "highPrice": 113.20,
+  "lowPrice": 109.75,
+  "volume": 1200000
 }
 
-### Get all tickets
-GET http://localhost:8080/tickets
-
-### Get one ticket
-GET http://localhost:8080/tickets/10
-
-### Update ticket
-PUT http://localhost:8080/tickets/10
+### Create price record 2
+POST http://localhost:8080/prices
 Content-Type: application/json
 
 {
-  "id": 10,
-  "title": "Service layer updated",
-  "status": "RESOLVED"
+  "symbol": "NVDA",
+  "tradingDate": "2026-04-11",
+  "openPrice": 112.80,
+  "closePrice": 114.10,
+  "highPrice": 115.00,
+  "lowPrice": 112.10,
+  "volume": 1350000
 }
 
-### Delete ticket
-DELETE http://localhost:8080/tickets/10
-
-###
-GET http://localhost:8080/tickets/999
-
-###
-POST http://localhost:8080/tickets
+### Create price record 3
+POST http://localhost:8080/prices
 Content-Type: application/json
 
 {
-  "id": 20,
-  "title": "",
-  "status": ""
+  "symbol": "NVDA",
+  "tradingDate": "2026-04-12",
+  "openPrice": 114.10,
+  "closePrice": 113.40,
+  "highPrice": 114.90,
+  "lowPrice": 112.80,
+  "volume": 1180000
 }
+
+### Get price history
+GET http://localhost:8080/prices/NVDA
+
 ###
-POST http://localhost:8080/tickets
+GET http://localhost:8080/analytics/NVDA/volatility?period=3
+###
+POST http://localhost:8080/prices
 Content-Type: application/json
 
 {
-"id": 21,
-"title": "Validation works",
-"status": "OPEN"
+  "symbol": "NVDA",
+  "tradingDate": "2026-04-09",
+  "openPrice": 108.50,
+  "closePrice": 110.25,
+  "highPrice": 111.00,
+  "lowPrice": 107.90,
+  "volume": 1250000
 }
 
 ###
-GET http://localhost:8080/tickets
+GET http://localhost:8080/analytics/NVDA/volatility?period=3
 
 ###
-POST http://localhost:8080/tickets
-Content-Type: application/json
+GET http://localhost:8080/analytics/NVDA/rsi?period=3
 
-{
-  "title": "Postgres test ticket",
-  "status": "OPEN"
-}
+###
+GET http://localhost:8080/analytics/NVDA/summary?period=3

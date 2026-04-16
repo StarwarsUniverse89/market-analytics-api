@@ -1,4 +1,4 @@
-package com.fmelgoza.apidemo;
+package com.fmelgoza.marketanalyticsapi;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
